@@ -1,11 +1,7 @@
 
 
-function longest_repeated_substring_T(text, nodes, root, minlen = nothing)
-
-    if isnothing(minlen)
-        minlen = 2
-    end
-
+function longest_repeated_substring_T(text, nodes, root; minlen::Int= default_minlen)
+    
     @assert minlen >= 1
 
 

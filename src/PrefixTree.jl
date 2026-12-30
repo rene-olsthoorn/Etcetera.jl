@@ -41,6 +41,9 @@ function lcp(text, i1, i2)
     return l
 end
 
+function gv_id(node)
+    return "nd" * string(node.id)
+end
 
 """
     prefixparts(node)
@@ -54,7 +57,7 @@ function prefixparts(node)
     cur = node
 
     while !isnothing(cur.parent)
-        push!(pfx, text[cur.parent.tail:cur.parent.tail*cur.cplen])
+        push!(pfx, text[cur.parent.tail:(cur.parent.tail*cur.cplen)])
         cur = cur.parent
     end
 
@@ -123,8 +126,8 @@ function mk_tree(text)
                     key = mk_key(cur, cplen, extype, excep)
 
 
-                    addNode(mk_node(parent = cur, tail = s, sorg = sorg, pflen = (cur.pflen + cplen), cplen = cplen, extype = '!', excep = excep,
-                            ref = sref), key)
+                    addNode(mk_node(parent=cur, tail=s, sorg=sorg, pflen=(cur.pflen + cplen), cplen=cplen, extype=('!'), excep=excep,
+                        ref=sref), key)
                     return
                 end
             end
@@ -133,8 +136,8 @@ function mk_tree(text)
 
                 s_before = cur.tail
 
-                newnode = mk_node(parent = cur, tail = cur.tail + cplen, sorg = cur.sorg, pflen = (cur.pflen + lengt - s_before),
-                    cplen = lengt - s_before, extype = '$', excep = cur.excep)
+                newnode = mk_node(parent=cur, tail=cur.tail + cplen, sorg=cur.sorg, pflen=(cur.pflen + lengt - s_before),
+                    cplen=lengt - s_before, extype=('$'), excep=cur.excep)
                 newnode.at = cur.at
                 cur.tail = s
                 cur.ref = sref
@@ -147,7 +150,7 @@ function mk_tree(text)
                 return
             end
 
-            if (lengt - s) >= cplen
+            if (lengt - s) > cplen
                 s += cplen
                 excep = text[s]
                 extype = '!'
@@ -164,8 +167,8 @@ function mk_tree(text)
             else
                 key = mk_key(cur, cplen, extype, excep)
                 addNode(
-                    mk_node(parent = cur, tail = s, sorg = sorg, pflen = cur.pflen + cplen, cplen = cplen, extype = extype, excep = excep,
-                        ref = sref), key)
+                    mk_node(parent=cur, tail=s, sorg=sorg, pflen=cur.pflen + cplen, cplen=cplen, extype=extype, excep=excep,
+                        ref=sref), key)
                 return
             end
         end
@@ -174,7 +177,7 @@ function mk_tree(text)
 
     nodes = []
 
-    function mk_node(; parent, tail, sorg = nothing, cplen = -1, pflen = -1, extype, excep = nothing, ref = nothing)
+    function mk_node(; parent, tail, sorg=nothing, cplen=-1, pflen=-1, extype, excep=nothing, ref=nothing)
 
         id = 1 + length(nodes)
         node = Node(id, parent, sorg, tail, cplen, pflen, extype, excep, [], isnothing(ref) ? [] : [ref])
@@ -182,17 +185,23 @@ function mk_tree(text)
     end
 
     lengt = length(text)
-    root = mk_node(parent = nothing, tail = length(text) + 1, pflen = 0, cplen = 0, sorg = 1, extype = '$')
+    # allow 0-indexed
+    lengt =lastindex(text)
+    
+    root = mk_node(parent=nothing, tail=length(text) + 1, pflen=0, cplen=0, sorg=1, extype=('$'))
 
     nodes = [root]
 
     exceptions = Dict()
 
-    for (i, c) in enumerate(text)
+    # for (i, c) in enumerate(text)
+    #     add(i, i)
+    # end
+    for i in eachindex(text)
         add(i, i)
     end
 
 
-    return (nodes = nodes, root = root)
+    return (nodes=nodes, root=root)
 end
 

@@ -1,12 +1,8 @@
 
 
-function longest_maximal_repeated_no_overlap_all(text, nodes, root, minlen = nothing)
+function longest_maximal_repeated_no_overlap_all(text, nodes, root; minlen::Int = default_minlen)
 
-    if isnothing(minlen)
-        minlen = 2
-    end
-
-    @assert minlen >= 1
+   @assert minlen >= 1
 
 
 
@@ -61,7 +57,7 @@ function longest_maximal_repeated_no_overlap_all(text, nodes, root, minlen = not
             for child in newkids
                 append!(newloci, child.at)
             end
-
+            
 
             append!(loci, newloci)
             sort!(loci)
@@ -87,7 +83,7 @@ function longest_maximal_repeated_no_overlap_all(text, nodes, root, minlen = not
         end
 
 
-
+        
         if isnothing(lenlongest) || mylen > lenlongest
             lenlongest = mylen
             ids = [nd]
@@ -109,6 +105,6 @@ function longest_maximal_repeated_no_overlap_all(text, nodes, root, minlen = not
         end
     end
 
-
+    
     return (lenlongest, strlongest)
 end

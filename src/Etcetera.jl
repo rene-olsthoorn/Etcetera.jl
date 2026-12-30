@@ -1,5 +1,7 @@
 module Etcetera
 
+const default_minlen = 2 # minimum length of repeated substring to be reported.
+
 export longest_repeated_substrings
 include("longest_repeated_substrings.jl")
 
@@ -12,3 +14,4 @@ end
 using .PrefixTree
 
 end
+`

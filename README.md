@@ -15,9 +15,13 @@ These  occurrences overlap. If you want non-overlapping  occurrences:
 Note that now the occurrences for one given string, say "an", do not overlap. 
 Between different strings there still can be overlap, like here: "an" starting at 1 overlaps with "na" at 2.
 
-Only strings of length 2 or longer are considered:
+By default only strings of length 2 or longer are considered:
 
     longest_repeated_substrings("aa") == (nothing, Dict())
+    
+Setting parameter minlen=1 allows repetitions of single chars:
+
+    longest_repeated_substrings("aa",minlen=1) == (1, Dict("a" => [1, 2]))
 
 An example with array:
 
@@ -26,6 +30,16 @@ An example with array:
 And a little bit weird example:
 
     longest_repeated_substrings(["one",2,(3,),"one",2,(3,)] ) == (3, Dict(["one", 2, (3,)] => [1, 4]))
+
+Strings with multi-byte characters report their occurrences in char positions (not the byte positions you need to index the string). 
+
+     text="αβαβ"; longest_repeated_substrings(text) == (2, Dict("αβ" => [1, 3]))
+
+If you need to work with the positions it may be easier to convert such a string to an array of characters first. 
+
+     ca=collect(text);longest_repeated_substrings(ca) == (2, Dict(['α', 'β'] => [1, 3]))
+     
+
 
 
 
